@@ -45,3 +45,16 @@ def get_all_bookings():
     with get_connection() as connection:
         rows = connection.execute("SELECT * FROM bookings ORDER BY date, time").fetchall()
         return [dict(row) for row in rows]
+
+        
+
+def get_taken_times(date):
+    with get_connection() as connection:
+        rows = connection.execute("SELECT time FROM bookings WHERE date = ?", (date,)).fetchall()
+        return [row["time"] for row in rows]
+
+
+def delete_booking(booking_id):
+    with get_connection() as connection:
+        cursor = connection.execute("DELETE FROM bookings WHERE id = ?", (booking_id,))
+        return cursor.rowcount > 0
