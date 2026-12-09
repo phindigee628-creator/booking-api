@@ -92,3 +92,14 @@ def test_cancel_a_booking(client):
     assert client.delete(f"/bookings/{booking_id}").status_code == 204
     assert client.get("/bookings").json() == []
     assert client.delete(f"/bookings/{booking_id}").status_code == 404
+
+ 
+def test_our_website_is_allowed_to_call_the_api(client):
+    response = client.options(
+        "/bookings",
+        headers={
+            "Origin": "https://phindigee628-creator.github.io",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert response.headers["access-control-allow-origin"] == "https://phindigee628-creator.github.io"

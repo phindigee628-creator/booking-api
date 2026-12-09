@@ -5,6 +5,7 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI, HTTPException, Response
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from database import (
@@ -17,6 +18,14 @@ from database import (
 
 app = FastAPI(title="BrightPath Booking API")
 create_table()
+
+# Let our website (on GitHub Pages) talk to this API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://phindigee628-creator.github.io"],
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type"],
+)
 
 # ---------- The rules (same as the website) ----------
 WEEKDAY_SLOTS = ["14:00", "15:00", "16:00", "17:00"]
